@@ -55,6 +55,9 @@ const (
 	ZeroTier
 	EasyTier
 	GostRelay
+	OneSocks
+	Oppa
+	Heysocks
 )
 
 const (
@@ -62,8 +65,9 @@ const (
 	DefaultUDPTimeout = dialer.DefaultUDPTimeout
 	DefaultDropTime   = 12 * DefaultTCPTimeout
 	DefaultTLSTimeout = DefaultTCPTimeout
-	DefaultTestURL    = "https://www.gstatic.com/generate_204"
 )
+
+var DefaultTestURL = "https://www.gstatic.com/generate_204"
 
 var ErrNotSupport = errors.New("no support")
 
@@ -224,6 +228,12 @@ func (at AdapterType) String() string {
 		return "Mieru"
 	case AnyTLS:
 		return "AnyTLS"
+	case OneSocks:
+		return "OneSocks"
+	case Oppa:
+		return "Oppa"
+	case Heysocks:
+		return "Heysocks"
 	case Sudoku:
 		return "Sudoku"
 	case Masque:
